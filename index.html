@@ -1,549 +1,514 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تقرير تسليم العملاء - مسؤولة الحسابات</title>
+    <title>تقرير تسليم العملاء - الإدارة العليا</title>
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Tajawal', 'sans-serif'],
-                        display: ['Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            900: '#0c4a6e',
-                        },
-                        surface: '#ffffff',
-                        dark: '#0f172a',
-                    },
-                    boxShadow: {
-                        'premium': '0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 0 3px rgba(0,0,0,0.02)',
-                        'glow': '0 0 20px rgba(14, 165, 233, 0.15)',
-                        'urgent': '0 10px 25px -5px rgba(239, 68, 68, 0.15)',
-                    },
-                    animation: {
-                        'fade-in-up': 'fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
         body {
-            background-color: #f4f7fb;
-            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
-            background-size: 24px 24px;
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
         }
         
+        .gradient-text {
+            background: linear-gradient(to left, #1e293b, #475569);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .premium-card {
+            transition: all 0.3s ease;
+        }
+        .premium-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+            background: #f1f5f9; 
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: #cbd5e1; 
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
+            background: #94a3b8; 
         }
 
-        .glass-header {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+        /* Print Optimization */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+            }
+            .premium-card:hover {
+                transform: none;
+                box-shadow: none;
+            }
+            .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl {
+                box-shadow: none !important;
+                border: 1px solid #e2e8f0 !important;
+            }
+            .bg-slate-900 {
+                background-color: #0f172a !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .print-hidden {
+                display: none !important;
+            }
         }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #0c4a6e, #0284c7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Staggered Animation Delays */
-        .delay-100 { animation-delay: 100ms; }
-        .delay-200 { animation-delay: 200ms; }
-        .delay-300 { animation-delay: 300ms; }
-        .delay-400 { animation-delay: 400ms; }
     </style>
 </head>
-<body class="text-slate-700 antialiased font-sans selection:bg-brand-100 selection:text-brand-900 pb-16">
 
-    <header class="glass-header shadow-sm border-b border-slate-200/60 sticky top-0 z-50 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center gap-5">
-                <div class="relative group">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-brand-600 to-brand-400 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-500"></div>
-                    <div class="relative bg-white p-2.5 rounded-xl shadow-sm border border-slate-100/50 flex items-center justify-center transition-all duration-300 group-hover:bg-slate-50">
-                        <img src="https://i.postimg.cc/vZXJz4Pn/Logo.png" alt="شعار الشركة" class="h-10 md:h-12 w-auto object-contain transform group-hover:scale-105 transition-transform duration-300 drop-shadow-sm">
+<body class="text-slate-800 antialiased">
+
+    <!-- Header (Premium Dark Dashboard Style) -->
+    <header class="bg-slate-900 text-white shadow-xl border-b-4 border-blue-500 relative overflow-hidden">
+        <!-- Abstract Background Elements -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.4) 1px, transparent 0); background-size: 32px 32px;"></div>
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-transparent to-slate-900/80 pointer-events-none"></div>
+        <div class="absolute -right-20 -top-20 w-64 h-64 bg-blue-500/20 blur-3xl rounded-full pointer-events-none"></div>
+        
+        <div class="container mx-auto px-4 py-8 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                
+                <!-- Logo & Title -->
+                <div class="flex items-center gap-5 w-full md:w-auto">
+                    <div class="bg-white/10 p-3 rounded-2xl backdrop-blur-md border border-white/20 shadow-inner flex-shrink-0">
+                        <img src="https://i.postimg.cc/vZXJz4Pn/Logo.png" alt="شعار الشركة" class="h-12 md:h-16 w-auto object-contain drop-shadow-md">
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center gap-2 bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full text-xs font-bold mb-2 border border-blue-500/30">
+                            <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> تسليم مهام (Handover)
+                        </div>
+                        <h1 class="text-2xl md:text-4xl font-black tracking-wide leading-tight text-white drop-shadow-sm">
+                            تقرير إدارة الحسابات
+                        </h1>
+                        <p class="text-slate-400 text-sm mt-1 flex items-center gap-2">
+                            <i data-lucide="user-check" class="w-4 h-4"></i> مخصص لمسؤولة الحسابات الجديدة
+                        </p>
                     </div>
                 </div>
-                <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
-                <h1 class="text-xl sm:text-2xl font-display font-bold gradient-text hidden sm:block tracking-tight">
-                    تقرير التسليم <span class="text-brand-500 font-light text-lg">Handover</span>
-                </h1>
-            </div>
-            
-            <div class="flex items-center gap-3">
-                <div class="flex flex-col text-left mr-3 hidden md:block">
-                    <span class="text-xs text-slate-400 font-medium">النسخة المحدثة</span>
-                    <span class="text-sm font-bold text-dark">مايو 2026</span>
+
+                <!-- Status Widget -->
+                <div class="flex-shrink-0 w-full md:w-auto">
+                    <div class="bg-slate-800/80 px-6 py-4 rounded-2xl backdrop-blur-md border border-slate-700/50 flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center gap-2 shadow-lg">
+                        <span class="text-xs text-slate-400 font-medium uppercase tracking-wider">حالة التحديث</span>
+                        <div class="font-black text-white text-lg flex items-center gap-2">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                            </span>
+                            مُحدث بالكامل
+                        </div>
+                    </div>
                 </div>
-                <div class="bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-premium hover:shadow-lg transition-all cursor-default">
-                    <i class="fa-solid fa-user-shield text-brand-400"></i>
-                    لمسؤولة الحسابات الجديدة
-                </div>
+
             </div>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-16">
+    <main class="container mx-auto px-4 py-10 space-y-10">
 
-        <!-- Welcome Banner -->
-        <div class="opacity-0 animate-fade-in-up bg-gradient-to-br from-brand-900 via-brand-600 to-brand-500 rounded-3xl p-8 sm:p-10 text-white shadow-glow relative overflow-hidden">
-            <!-- Decorative Background Elements -->
-            <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
-            <div class="absolute bottom-0 left-0 w-80 h-80 bg-brand-400 opacity-20 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4"></div>
+        <!-- 1. Executive Summary -->
+        <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-1.5 h-full bg-slate-300"></div>
             
-            <div class="relative z-10 flex flex-col sm:flex-row gap-6 items-center sm:items-start">
-                <div class="bg-white/10 p-4 rounded-2xl backdrop-blur-sm border border-white/20 shadow-inner">
-                    <i class="fa-solid fa-handshake-angle text-4xl text-brand-50"></i>
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-600">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
                 </div>
-                <div class="text-center sm:text-right">
-                    <h2 class="text-2xl sm:text-3xl font-display font-bold mb-3">مرحباً بكِ في فريق إدارة الحسابات</h2>
-                    <p class="text-brand-50 text-lg leading-relaxed max-w-3xl opacity-90 font-light">
-                        يحتوي هذا التقرير على السرد الحالي لجميع العملاء، حالة كل متجر، ومرحلة العمل التي وصلنا إليها. تم تنظيم البيانات لتسهيل المتابعة من حيث انتهينا بأعلى جودة.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Section 1: ONB -->
-        <section class="opacity-0 animate-fade-in-up delay-100">
-            <div class="flex items-center gap-3 mb-8">
-                <div class="bg-brand-100 w-12 h-12 rounded-xl flex items-center justify-center shadow-sm border border-brand-200">
-                    <i class="fa-solid fa-plane-departure text-brand-600 text-xl"></i>
-                </div>
-                <div>
-                    <h2 class="text-2xl font-display font-bold text-dark">عملاء التهيئة <span class="text-slate-400 font-normal text-lg">(ONB)</span></h2>
-                    <p class="text-sm text-slate-500 mt-1">العملاء في مرحلة الانطلاق وتجهيز المتجر</p>
-                </div>
+                <h2 class="text-2xl font-black gradient-text">نظرة عامة على سير العمل</h2>
             </div>
             
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                
-                <!-- Client: Sama Sadeem -->
-                <div class="bg-white rounded-3xl p-1 shadow-premium hover:-translate-y-1 transition-transform duration-300 border border-slate-100">
-                    <div class="bg-slate-50 rounded-t-[22px] px-6 py-5 border-b border-slate-100 flex justify-between items-start">
-                        <div>
-                            <div class="flex items-center gap-3 mb-1">
-                                <h3 class="font-display font-bold text-xl text-dark">سما سديم</h3>
-                                <span class="bg-brand-100 text-brand-600 text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md font-bold">ONB</span>
-                            </div>
-                            <p class="text-sm text-slate-500"><i class="fa-solid fa-user text-slate-400 mr-1 ml-1"></i> عبدالله عمر باخشوين</p>
-                        </div>
-                        <div class="text-left">
-                            <span class="block text-xs text-slate-400 mb-1">رقم التذكرة</span>
-                            <span class="font-mono text-sm font-semibold bg-white px-2 py-1 rounded-md border border-slate-200" dir="ltr">#45154347951</span>
-                        </div>
-                    </div>
-                    
-                    <div class="p-6">
-                        <!-- Client Info Grid -->
-                        <div class="grid grid-cols-2 gap-4 mb-6">
-                            <div class="bg-white border border-slate-100 p-3 rounded-xl shadow-sm">
-                                <span class="block text-xs text-slate-400 mb-1">نوع المنتجات</span>
-                                <span class="font-semibold text-dark text-sm flex items-center gap-2"><i class="fa-solid fa-shirt text-brand-500"></i> عبايات</span>
-                            </div>
-                            <div class="bg-white border border-slate-100 p-3 rounded-xl shadow-sm">
-                                <span class="block text-xs text-slate-400 mb-1">عدد المنتجات</span>
-                                <span class="font-semibold text-dark text-sm flex items-center gap-2"><i class="fa-solid fa-box-open text-brand-500"></i> 25 منتج</span>
-                            </div>
-                            <div class="bg-white border border-slate-100 p-3 rounded-xl shadow-sm col-span-2">
-                                <span class="block text-xs text-slate-400 mb-1">رقم الهاتف</span>
-                                <span class="font-semibold text-dark text-sm font-mono flex items-center gap-2" dir="ltr">
-                                    <i class="fa-solid fa-phone text-brand-500"></i> 0505403428
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Progress Section -->
-                        <div class="bg-brand-50/50 rounded-2xl p-5 border border-brand-100">
-                            <h4 class="font-display font-bold text-sm text-brand-900 mb-4 flex items-center gap-2">
-                                <i class="fa-solid fa-list-check text-brand-500"></i> الإنجاز والمطلوب
-                            </h4>
-                            <div class="space-y-3">
-                                <div class="flex items-start gap-3">
-                                    <div class="mt-0.5 w-5 h-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-check text-[10px]"></i></div>
-                                    <p class="text-sm text-slate-600 leading-relaxed">تم إرسال الرسالة الترحيبية وتجاوب العميل.</p>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <div class="mt-0.5 w-5 h-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-check text-[10px]"></i></div>
-                                    <p class="text-sm text-slate-600 leading-relaxed">رفع العميل جميع الأوراق المطلوبة لتوثيق مدفوعات زد.</p>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <div class="mt-0.5 w-5 h-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-check text-[10px]"></i></div>
-                                    <p class="text-sm text-slate-600 leading-relaxed">تم منحنا صلاحية الدخول لمنصة زد والعميل دعمنا بالمتطلبات في البريف.</p>
-                                </div>
-                                <div class="flex items-start gap-3 mt-4 pt-4 border-t border-brand-200/60">
-                                    <div class="mt-0.5 w-5 h-5 rounded-full bg-brand-500 text-white flex items-center justify-center flex-shrink-0 animate-pulse"><i class="fa-solid fa-arrow-left text-[10px]"></i></div>
-                                    <p class="text-sm text-dark font-medium leading-relaxed">
-                                        <span class="text-brand-600 font-bold">المطلوب حالياً:</span> المراجعة على المتطلبات من خلال البريف والتأكد من استيفائها، للبدء في تسليم البيانات لرفع المهام.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <p class="text-slate-600 leading-relaxed text-lg mb-8 max-w-4xl">
+                يحتوي هذا التقرير التفصيلي على السرد الحالي لجميع العملاء، وحالة كل متجر، ومرحلة العمل التي وصلنا إليها. 
+                الهدف هو ضمان انتقال سلس للمهام (Smooth Handover) والبدء الفوري في التنفيذ دون أي انقطاع في تقديم الخدمة.
+            </p>
+            
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex flex-col justify-center gap-2 group hover:bg-blue-50 transition-colors">
+                    <div class="flex items-center gap-2 text-blue-600"><i data-lucide="plane-takeoff" class="w-5 h-5"></i> <span class="font-bold text-sm">تهيئة (ONB)</span></div>
+                    <span class="text-2xl font-black text-slate-800 group-hover:text-blue-700">2 <span class="text-sm font-medium text-slate-400">عملاء</span></span>
                 </div>
-
-                <!-- Client: My Princess -->
-                <div class="bg-white rounded-3xl p-1 shadow-premium hover:-translate-y-1 transition-transform duration-300 border border-slate-100">
-                    <div class="bg-slate-50 rounded-t-[22px] px-6 py-5 border-b border-slate-100 flex justify-between items-start">
-                        <div>
-                            <div class="flex items-center gap-3 mb-1">
-                                <h3 class="font-display font-bold text-xl text-dark">my princess _btq</h3>
-                                <span class="bg-brand-100 text-brand-600 text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md font-bold">ONB</span>
-                            </div>
-                            <p class="text-sm text-slate-500"><i class="fa-solid fa-user text-slate-400 mr-1 ml-1"></i> لطيفه الفرحان</p>
-                        </div>
-                        <div class="text-left">
-                            <span class="block text-xs text-slate-400 mb-1">رقم التذكرة</span>
-                            <span class="font-mono text-sm font-semibold bg-white px-2 py-1 rounded-md border border-slate-200" dir="ltr">#45058574167</span>
-                        </div>
-                    </div>
-                    
-                    <div class="p-6">
-                        <!-- Client Info Grid -->
-                        <div class="grid grid-cols-2 gap-4 mb-6">
-                            <div class="bg-white border border-slate-100 p-3 rounded-xl shadow-sm col-span-2 sm:col-span-1">
-                                <span class="block text-xs text-slate-400 mb-1">نوع المنتجات</span>
-                                <span class="font-semibold text-dark text-sm flex items-center gap-2 leading-tight">فساتين أطفال وبجايم</span>
-                            </div>
-                            <div class="bg-white border border-slate-100 p-3 rounded-xl shadow-sm col-span-2 sm:col-span-1">
-                                <span class="block text-xs text-slate-400 mb-1">عدد المنتجات</span>
-                                <span class="font-semibold text-dark text-sm flex items-center gap-2">تقريباً 200 حبة</span>
-                            </div>
-                            <div class="bg-white border border-slate-100 p-3 rounded-xl shadow-sm col-span-2">
-                                <span class="block text-xs text-slate-400 mb-1">رقم الهاتف</span>
-                                <span class="font-semibold text-dark text-sm font-mono flex items-center gap-2" dir="ltr">
-                                    <i class="fa-solid fa-phone text-brand-500"></i> 51543206
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Progress Section -->
-                        <div class="bg-brand-50/50 rounded-2xl p-5 border border-brand-100">
-                            <h4 class="font-display font-bold text-sm text-brand-900 mb-4 flex items-center gap-2">
-                                <i class="fa-solid fa-list-check text-brand-500"></i> الإنجاز والمطلوب
-                            </h4>
-                            <div class="space-y-3">
-                                <div class="flex items-start gap-3">
-                                    <div class="mt-0.5 w-5 h-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-check text-[10px]"></i></div>
-                                    <p class="text-sm text-slate-600 leading-relaxed">العميلة رفعت أوراق التوثيق وجاهزة لتفعيل المدفوعات (من قبل مسؤول السيو)، وتم استلام الصلاحية.</p>
-                                </div>
-                                <div class="flex items-start gap-3 bg-white p-3 rounded-lg border border-slate-100 shadow-sm">
-                                    <div class="mt-0.5 text-brand-500 flex-shrink-0"><i class="fa-solid fa-envelope"></i></div>
-                                    <div class="text-sm text-slate-600">
-                                        <span class="block font-medium text-dark mb-1">تم تغيير الإيميل بنجاح:</span>
-                                        <div class="flex items-center gap-2 mb-1">
-                                            <span class="text-xs text-slate-400 w-8">من:</span>
-                                            <code class="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-500 line-through" dir="ltr">dana11400@hotmail.com</code>
-                                        </div>
-                                        <div class="flex items-center gap-2">
-                                            <span class="text-xs text-slate-400 w-8">إلى:</span>
-                                            <code class="text-xs bg-green-50 text-green-700 px-2 py-0.5 rounded border border-green-200 font-semibold" dir="ltr">Organic.soap78@yahoo.com</code>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="flex items-start gap-3 mt-3 pt-3 border-t border-brand-200/60">
-                                    <div class="mt-0.5 w-5 h-5 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-triangle-exclamation text-[10px]"></i></div>
-                                    <p class="text-sm text-dark font-medium leading-relaxed">
-                                        <span class="text-amber-600 font-bold">ملاحظة هامة:</span> العميلة وضحت وطلبت أن تقوم هي برفع المنتجات بنفسها.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex flex-col justify-center gap-2 group hover:bg-amber-50 transition-colors">
+                    <div class="flex items-center gap-2 text-amber-600"><i data-lucide="star" class="w-5 h-5"></i> <span class="font-bold text-sm">نجوم صاعدة</span></div>
+                    <span class="text-2xl font-black text-slate-800 group-hover:text-amber-700">1 <span class="text-sm font-medium text-slate-400">عميل</span></span>
                 </div>
-
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex flex-col justify-center gap-2 group hover:bg-indigo-50 transition-colors">
+                    <div class="flex items-center gap-2 text-indigo-600"><i data-lucide="arrow-left-right" class="w-5 h-5"></i> <span class="font-bold text-sm">منتقلون</span></div>
+                    <span class="text-2xl font-black text-slate-800 group-hover:text-indigo-700">2 <span class="text-sm font-medium text-slate-400">عملاء</span></span>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex flex-col justify-center gap-2 group hover:bg-red-50 transition-colors">
+                    <div class="flex items-center gap-2 text-red-500"><i data-lucide="alert-triangle" class="w-5 h-5"></i> <span class="font-bold text-sm">عاجل جداً</span></div>
+                    <span class="text-2xl font-black text-slate-800 group-hover:text-red-700">1 <span class="text-sm font-medium text-slate-400">حالة</span></span>
+                </div>
             </div>
         </section>
 
-        <!-- Section 2: Rising Stars -->
-        <section class="opacity-0 animate-fade-in-up delay-200">
-            <div class="flex items-center gap-3 mb-8">
-                <div class="bg-gradient-to-br from-amber-100 to-orange-100 w-12 h-12 rounded-xl flex items-center justify-center shadow-sm border border-amber-200">
-                    <i class="fa-solid fa-star text-amber-500 text-xl"></i>
+        <!-- ========================================== -->
+        <!-- 2. ONB Section -->
+        <!-- ========================================== -->
+        <section>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center border border-blue-200 text-blue-600 shadow-sm">
+                    <i data-lucide="plane-takeoff" class="w-6 h-6"></i>
                 </div>
-                <div>
-                    <h2 class="text-2xl font-display font-bold text-dark">عملاء النجوم الصاعدة <span class="text-slate-400 font-normal text-lg">(Rising Stars)</span></h2>
-                </div>
+                <h2 class="text-2xl font-black text-slate-800">عملاء التهيئة <span class="text-blue-500 font-semibold">(Onboarding)</span></h2>
             </div>
             
-            <div class="bg-white rounded-3xl p-1 shadow-premium border border-slate-100">
-                <div class="bg-gradient-to-l from-slate-50 to-amber-50/30 rounded-t-[22px] px-6 py-5 border-b border-slate-100 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
-                    <div>
-                        <div class="flex items-center gap-3 mb-1">
-                            <h3 class="font-display font-bold text-xl text-dark">vaina</h3>
-                            <span class="bg-gradient-to-r from-amber-500 to-orange-400 text-white shadow-sm text-xs px-3 py-1 rounded-full font-bold">Rising Star</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Client 1: Sama Sadeem -->
+                <div class="premium-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col relative">
+                    <div class="absolute top-0 right-0 w-full h-1.5 bg-gradient-to-l from-blue-500 to-cyan-400"></div>
+                    <div class="bg-slate-50/50 p-6 flex justify-between items-start border-b border-slate-100">
+                        <div>
+                            <span class="text-xs font-bold text-blue-600 bg-blue-100 px-2.5 py-1 rounded-md mb-2 inline-block">ONB</span>
+                            <h3 class="font-black text-xl text-slate-800">سما سديم</h3>
+                            <p class="text-sm text-slate-500 mt-1 flex items-center gap-1"><i data-lucide="user" class="w-3.5 h-3.5"></i> عبدالله باخشوين</p>
                         </div>
-                        <p class="text-sm text-slate-500"><i class="fa-solid fa-user text-slate-400 mr-1 ml-1"></i> أ. سعد</p>
+                        <div class="text-left">
+                            <span class="block text-xs text-slate-400 mb-0.5">رقم التذكرة</span>
+                            <span class="font-mono text-sm font-bold text-slate-700 bg-white px-2 py-1 rounded border border-slate-200" dir="ltr">#45154347951</span>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-4">
-                        <div class="text-right sm:text-left">
-                            <span class="block text-xs text-slate-400 mb-1">الرابط</span>
-                            <a href="https://vainaksa.com/" target="_blank" class="text-sm font-semibold text-brand-600 hover:text-brand-800 transition-colors flex items-center gap-1 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-sm" dir="ltr">
-                                vainaksa.com <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                            </a>
+                    
+                    <div class="p-6 flex-grow flex flex-col">
+                        <!-- Quick Info Grid -->
+                        <div class="grid grid-cols-2 gap-3 mb-6">
+                            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                                <span class="block text-xs text-slate-400 mb-1 flex items-center gap-1"><i data-lucide="package" class="w-3.5 h-3.5"></i> المنتجات</span>
+                                <span class="font-bold text-slate-800 text-sm">25 (عبايات)</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                                <span class="block text-xs text-slate-400 mb-1 flex items-center gap-1"><i data-lucide="phone" class="w-3.5 h-3.5"></i> التواصل</span>
+                                <span class="font-bold text-slate-800 text-sm" dir="ltr">0505403428</span>
+                            </div>
                         </div>
-                        <div class="hidden sm:block w-px h-10 bg-slate-200"></div>
-                        <div class="text-right sm:text-left">
-                            <span class="block text-xs text-slate-400 mb-1">رقم التذكرة</span>
-                            <span class="font-mono text-sm font-semibold bg-white px-2 py-1 rounded-lg border border-slate-200" dir="ltr">#44671728648</span>
+                        
+                        <!-- Status -->
+                        <div class="mt-auto">
+                            <h4 class="font-bold text-sm text-slate-800 mb-3 flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i> الإنجاز والمطلوب</h4>
+                            <ul class="space-y-2.5">
+                                <li class="flex items-start gap-2 text-sm text-slate-600 bg-white border border-slate-100 p-2.5 rounded-xl shadow-sm">
+                                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> تم إرسال الرسالة الترحيبية وتجاوب العميل ورفع الأوراق.
+                                </li>
+                                <li class="flex items-start gap-2 text-sm text-slate-600 bg-white border border-slate-100 p-2.5 rounded-xl shadow-sm">
+                                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> تم استلام صلاحية منصة زد ودعمنا بالمتطلبات في البريف.
+                                </li>
+                                <li class="flex items-start gap-2 text-sm font-semibold text-blue-900 bg-blue-50 border border-blue-100 p-3 rounded-xl">
+                                    <i data-lucide="arrow-left" class="w-4 h-4 text-blue-500 shrink-0 mt-0.5"></i> 
+                                    <span><span class="text-blue-600">المطلوب:</span> المراجعة على البريف للتأكد من استيفاء المتطلبات، ثم تسليم البيانات لرفع المهام.</span>
+                                </li>
+                            </ul>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Client 2: My Princess -->
+                <div class="premium-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col relative">
+                    <div class="absolute top-0 right-0 w-full h-1.5 bg-gradient-to-l from-blue-500 to-cyan-400"></div>
+                    <div class="bg-slate-50/50 p-6 flex justify-between items-start border-b border-slate-100">
+                        <div>
+                            <span class="text-xs font-bold text-blue-600 bg-blue-100 px-2.5 py-1 rounded-md mb-2 inline-block">ONB</span>
+                            <h3 class="font-black text-xl text-slate-800">my princess _btq</h3>
+                            <p class="text-sm text-slate-500 mt-1 flex items-center gap-1"><i data-lucide="user" class="w-3.5 h-3.5"></i> لطيفه الفرحان</p>
+                        </div>
+                        <div class="text-left">
+                            <span class="block text-xs text-slate-400 mb-0.5">رقم التذكرة</span>
+                            <span class="font-mono text-sm font-bold text-slate-700 bg-white px-2 py-1 rounded border border-slate-200" dir="ltr">#45058574167</span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 flex-grow flex flex-col">
+                        <!-- Quick Info Grid -->
+                        <div class="grid grid-cols-2 gap-3 mb-6">
+                            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                                <span class="block text-xs text-slate-400 mb-1 flex items-center gap-1"><i data-lucide="package" class="w-3.5 h-3.5"></i> المنتجات</span>
+                                <span class="font-bold text-slate-800 text-sm leading-tight">~200 (أطفال وبجايم)</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                                <span class="block text-xs text-slate-400 mb-1 flex items-center gap-1"><i data-lucide="phone" class="w-3.5 h-3.5"></i> التواصل</span>
+                                <span class="font-bold text-slate-800 text-sm" dir="ltr">51543206</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Status -->
+                        <div class="mt-auto">
+                            <h4 class="font-bold text-sm text-slate-800 mb-3 flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i> الإنجاز والمطلوب</h4>
+                            <ul class="space-y-2.5">
+                                <li class="flex items-start gap-2 text-sm text-slate-600 bg-white border border-slate-100 p-2.5 rounded-xl shadow-sm">
+                                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> أوراق التوثيق جاهزة وتفعيل المدفوعات قيد الانتظار، والصلاحية مستلمة.
+                                </li>
+                                <li class="flex items-start gap-2 text-sm text-slate-600 bg-white border border-slate-100 p-2.5 rounded-xl shadow-sm">
+                                    <i data-lucide="mail-check" class="w-4 h-4 text-blue-500 shrink-0 mt-0.5"></i> 
+                                    <div class="w-full">
+                                        تغيير الإيميل بنجاح إلى:<br>
+                                        <code class="block mt-1 font-mono text-[11px] bg-slate-100 px-2 py-1 rounded border border-slate-200" dir="ltr">Organic.soap78@yahoo.com</code>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-2 text-sm font-semibold text-amber-900 bg-amber-50 border border-amber-200 p-3 rounded-xl shadow-sm">
+                                    <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i> 
+                                    <span>العميلة طلبت أن تقوم برفع المنتجات بنفسها.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3. Rising Stars Section -->
+        <!-- ========================================== -->
+        <section>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center border border-amber-200 text-amber-600 shadow-sm">
+                    <i data-lucide="star" class="w-6 h-6"></i>
+                </div>
+                <h2 class="text-2xl font-black text-slate-800">النجوم الصاعدة <span class="text-amber-500 font-semibold">(Rising Stars)</span></h2>
+            </div>
+
+            <!-- Client: Vaina -->
+            <div class="premium-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col lg:flex-row relative shadow-sm">
+                <div class="absolute top-0 right-0 w-1.5 h-full bg-gradient-to-b from-amber-400 to-orange-500 hidden lg:block"></div>
+                <div class="absolute top-0 right-0 w-full h-1.5 bg-gradient-to-l from-amber-400 to-orange-500 lg:hidden"></div>
+                
+                <!-- Info Sidebar -->
+                <div class="w-full lg:w-1/3 bg-slate-50 border-b lg:border-b-0 lg:border-l border-slate-200 p-8">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="font-black text-3xl text-slate-800">vaina</h3>
+                        <span class="bg-amber-100 text-amber-700 text-xs px-3 py-1.5 rounded-lg font-bold border border-amber-200 shadow-sm">Rising Star</span>
+                    </div>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-3 text-sm">
+                            <div class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-sm text-slate-500"><i data-lucide="user" class="w-4 h-4"></i></div>
+                            <span class="text-slate-700 font-bold">أ. سعد</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm">
+                            <div class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-sm text-slate-500"><i data-lucide="globe" class="w-4 h-4"></i></div>
+                            <a href="https://vainaksa.com/" target="_blank" class="text-blue-600 font-bold hover:underline" dir="ltr">vainaksa.com</a>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm">
+                            <div class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-sm text-slate-500"><i data-lucide="ticket" class="w-4 h-4"></i></div>
+                            <span class="font-mono text-slate-700 font-bold" dir="ltr">#44671728648</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm mb-6">
+                        <span class="text-xs font-bold text-slate-400 block mb-2 flex items-center gap-1.5"><i data-lucide="box" class="w-4 h-4"></i> المنتجات (عناية بالجسم)</span>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">عطر، سكرب، زبدة، صابون، لوشن، مسك.</p>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200 p-4 rounded-2xl shadow-inner relative overflow-hidden">
+                        <div class="absolute -right-4 -bottom-4 text-emerald-500/20"><i data-lucide="party-popper" class="w-16 h-16"></i></div>
+                        <span class="block text-xs text-emerald-700 font-black mb-1 relative z-10">نجاح المبيعات (Sales)</span>
+                        <span class="text-sm font-bold text-emerald-900 relative z-10 leading-tight block">تم توقيع عقد تسويق إضافي مع العميل!</span>
                     </div>
                 </div>
                 
-                <div class="p-6 md:p-8">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Timeline/Action area -->
+                <div class="w-full lg:w-2/3 p-8 bg-white">
+                    <h4 class="font-bold text-xl text-slate-800 mb-6 flex items-center gap-2">
+                        <i data-lucide="history" class="w-5 h-5 text-amber-500"></i> تسلسل الأحداث والمطلوب
+                    </h4>
+                    
+                    <div class="relative border-r-2 border-slate-100 pr-6 space-y-6">
+                        <!-- Timeline dots -->
+                        <div class="absolute top-0 right-[-5px] w-2 h-2 rounded-full bg-slate-300"></div>
+                        <div class="absolute bottom-0 right-[-5px] w-2 h-2 rounded-full bg-slate-300"></div>
+
+                        <div class="relative">
+                            <div class="absolute top-1.5 right-[-33px] w-3 h-3 rounded-full bg-slate-400 border-2 border-white"></div>
+                            <p class="text-sm text-slate-600 bg-slate-50 border border-slate-100 p-3.5 rounded-xl shadow-sm">
+                                إرسال البريف، العميل استفسر عن الصلاحيات والحساب البنكي غير جاهز. الصور لديه مبدئية ولم يرفع المنتجات للمراجعة مع شركة التسويق.
+                            </p>
+                        </div>
                         
-                        <!-- Left Col: Info & Tags -->
-                        <div class="md:col-span-1 space-y-6">
-                            <div>
-                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">نوع المنتجات</h4>
-                                <div class="flex items-center gap-2 mb-2">
-                                    <div class="w-8 h-8 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center"><i class="fa-solid fa-pump-soap"></i></div>
-                                    <span class="font-semibold text-dark text-lg">عناية بالجسم</span>
-                                </div>
-                                <div class="flex flex-wrap gap-2 mt-3">
-                                    <span class="bg-slate-100 text-slate-600 text-xs px-2.5 py-1 rounded-md border border-slate-200">عطر جسم</span>
-                                    <span class="bg-slate-100 text-slate-600 text-xs px-2.5 py-1 rounded-md border border-slate-200">سكرب</span>
-                                    <span class="bg-slate-100 text-slate-600 text-xs px-2.5 py-1 rounded-md border border-slate-200">زبدة جسم</span>
-                                    <span class="bg-slate-100 text-slate-600 text-xs px-2.5 py-1 rounded-md border border-slate-200">صابون</span>
-                                    <span class="bg-slate-100 text-slate-600 text-xs px-2.5 py-1 rounded-md border border-slate-200">لوشن</span>
-                                    <span class="bg-slate-100 text-slate-600 text-xs px-2.5 py-1 rounded-md border border-slate-200">مسك</span>
-                                </div>
-                            </div>
-                            
-                            <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 border border-amber-100 shadow-sm relative overflow-hidden">
-                                <div class="absolute -right-4 -bottom-4 text-amber-500/10 text-6xl"><i class="fa-solid fa-handshake"></i></div>
-                                <h4 class="font-bold text-amber-800 text-sm mb-2 relative z-10"><i class="fa-solid fa-bullhorn mr-1"></i> تحديث المبيعات</h4>
-                                <p class="text-sm text-amber-700 relative z-10 leading-relaxed">
-                                    <strong>نجح قسم الـ Sales</strong> في توقيع عقد إضافي مع العميل بناءً على اجتماعه بشركة التسويق.
+                        <div class="relative">
+                            <div class="absolute top-1.5 right-[-33px] w-3 h-3 rounded-full bg-slate-400 border-2 border-white"></div>
+                            <p class="text-sm text-slate-600 bg-slate-50 border border-slate-100 p-3.5 rounded-xl shadow-sm">
+                                عقد اجتماع مكثف مع العميل للرد على استفساراته، واحتوائه، وتوضيح الخطوات.
+                            </p>
+                        </div>
+                        
+                        <div class="relative">
+                            <div class="absolute top-1.5 right-[-35px] w-4 h-4 rounded-full bg-amber-500 border-2 border-white shadow-sm animate-pulse"></div>
+                            <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl shadow-sm">
+                                <span class="text-xs font-bold text-amber-600 uppercase tracking-wider block mb-1">الوضع الحالي (مُعلق على العميل)</span>
+                                <p class="text-sm text-amber-900 font-bold">
+                                    تم إرسال طريقة عمل صلاحية على المنصة للعميل ونحن <span class="underline decoration-amber-400 decoration-2 underline-offset-4">في انتظار رده</span> للبدء.
                                 </p>
                             </div>
                         </div>
-                        
-                        <!-- Right Col: Timeline/Status -->
-                        <div class="md:col-span-2">
-                            <h4 class="font-display font-bold text-sm text-dark mb-5 border-b border-slate-100 pb-3">تسلسل الأحداث والمطلوب</h4>
-                            
-                            <!-- Timeline -->
-                            <div class="relative border-r-2 border-slate-100 pr-5 space-y-6">
-                                
-                                <!-- Item 1 -->
-                                <div class="relative">
-                                    <span class="absolute -right-[27px] top-1 w-3 h-3 rounded-full bg-slate-300 ring-4 ring-white"></span>
-                                    <p class="text-sm text-slate-600 leading-relaxed">تم إرسال بريف المتطلبات، واستفسر العميل عن (الصلاحيات، الحساب البنكي، الأوراق، اللوجو).</p>
-                                </div>
-                                
-                                <!-- Item 2 -->
-                                <div class="relative">
-                                    <span class="absolute -right-[27px] top-1 w-3 h-3 rounded-full bg-slate-300 ring-4 ring-white"></span>
-                                    <p class="text-sm text-slate-600 leading-relaxed">لم يرفع شيت المنتجات لرغبته بمراجعته مع شركة التسويق، والصور مبدئية.</p>
-                                </div>
-                                
-                                <!-- Item 3 -->
-                                <div class="relative">
-                                    <span class="absolute -right-[27px] top-1 w-3 h-3 rounded-full bg-brand-400 ring-4 ring-white shadow-glow"></span>
-                                    <p class="text-sm font-medium text-dark leading-relaxed">تم عقد اجتماع مع العميل للرد على استفساراته واحتوائه.</p>
-                                </div>
-                                
-                            </div>
-
-                            <div class="mt-6 bg-slate-900 text-white rounded-xl p-4 shadow-md flex items-center gap-4">
-                                <div class="bg-white/20 w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 text-xl">
-                                    <i class="fa-solid fa-hourglass-half animate-pulse"></i>
-                                </div>
-                                <div>
-                                    <h5 class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">الوضع الحالي</h5>
-                                    <p class="text-sm font-medium">تم إرسال طريقة عمل صلاحية على المنصة للعميل ونحن <u class="decoration-amber-400 decoration-2 underline-offset-4">في انتظار رده</u>.</p>
-                                </div>
-                            </div>
-                        </div>
-
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Section 3: Switchers -->
-        <section class="opacity-0 animate-fade-in-up delay-300">
-            <div class="flex items-center gap-3 mb-8">
-                <div class="bg-indigo-100 w-12 h-12 rounded-xl flex items-center justify-center shadow-sm border border-indigo-200">
-                    <i class="fa-solid fa-arrow-right-arrow-left text-indigo-600 text-xl"></i>
+        <!-- ========================================== -->
+        <!-- 4. Switchers Section -->
+        <!-- ========================================== -->
+        <section>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-12 h-12 bg-indigo-100 rounded-2xl flex items-center justify-center border border-indigo-200 text-indigo-600 shadow-sm">
+                    <i data-lucide="arrow-left-right" class="w-6 h-6"></i>
                 </div>
-                <div>
-                    <h2 class="text-2xl font-display font-bold text-dark">العملاء المنتقلون <span class="text-slate-400 font-normal text-lg">(Switchers)</span></h2>
-                    <p class="text-sm text-slate-500 mt-1">المنتقلون من منصات أخرى (مثل سلة)</p>
-                </div>
+                <h2 class="text-2xl font-black text-slate-800">العملاء المنتقلون <span class="text-indigo-500 font-semibold">(Switchers)</span></h2>
             </div>
-            
-            <div class="space-y-6">
+
+            <div class="space-y-8">
                 
                 <!-- Client: Mawaed Al-Ezz (URGENT) -->
-                <div class="bg-white rounded-3xl shadow-urgent border border-red-200 overflow-hidden relative">
-                    <!-- Red Warning Header Strip -->
-                    <div class="h-2 w-full bg-gradient-to-r from-red-600 to-red-400"></div>
+                <div class="premium-card bg-white border border-red-200 rounded-3xl overflow-hidden shadow-md relative">
+                    <!-- Danger Gradient Top -->
+                    <div class="h-2 w-full bg-gradient-to-r from-red-600 via-rose-500 to-orange-500"></div>
                     
-                    <div class="bg-red-50/50 px-6 sm:px-8 py-5 border-b border-red-100 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-                        <div>
-                            <div class="flex items-center gap-3 mb-1">
-                                <h3 class="font-display font-bold text-xl text-red-700 flex items-center gap-2">
-                                    موائد الـعـز
-                                    <span class="relative flex h-3 w-3">
-                                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                                      <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
-                                    </span>
-                                </h3>
+                    <div class="p-6 md:p-8 bg-gradient-to-b from-red-50/50 to-white">
+                        <div class="flex flex-col md:flex-row justify-between items-start gap-4 mb-8">
+                            <div class="flex items-start gap-4">
+                                <div class="w-14 h-14 bg-red-100 rounded-2xl flex items-center justify-center text-red-600 border border-red-200 shadow-sm shrink-0 relative">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-2xl bg-red-400 opacity-30"></span>
+                                    <i data-lucide="flame" class="w-7 h-7"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-3 mb-1">
+                                        <h3 class="font-black text-2xl text-red-700">موائد الـعـز</h3>
+                                        <span class="bg-red-600 text-white text-[10px] px-2 py-1 rounded-md font-bold shadow-sm uppercase tracking-wider animate-pulse">مستعجل جداً</span>
+                                    </div>
+                                    <span class="text-sm font-bold text-slate-600 flex items-center gap-2"><i data-lucide="user" class="w-4 h-4"></i> أ/ فهد بن حسين</span>
+                                </div>
                             </div>
-                            <p class="text-sm text-slate-600"><i class="fa-solid fa-user text-slate-400 mr-1 ml-1"></i> أ/ فهد بن حسين</p>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <span class="bg-red-100 text-red-700 text-xs px-3 py-1.5 rounded-lg border border-red-200 font-bold flex items-center gap-1.5 shadow-sm">
-                                <i class="fa-solid fa-triangle-exclamation"></i> مستعجل جداً / غاضب
-                            </span>
-                            <div class="w-px h-8 bg-red-200 hidden sm:block"></div>
-                            <div class="text-left hidden sm:block">
-                                <span class="block text-xs text-slate-500 mb-0.5">معرّف/تذكرة</span>
-                                <span class="font-mono text-xs font-semibold text-dark" dir="ltr">#3129544 / 45134964017</span>
+                            <div class="bg-white border border-slate-200 px-4 py-2 rounded-xl text-center shadow-sm">
+                                <span class="block text-xs text-slate-400 font-bold mb-0.5">معرف المتجر / التذكرة</span>
+                                <span class="font-mono text-sm font-black text-slate-700" dir="ltr">#3129544 | 45134964017</span>
                             </div>
                         </div>
-                    </div>
-                    
-                    <div class="p-6 sm:p-8">
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                            
-                            <!-- What's Done -->
-                            <div>
-                                <h4 class="font-display font-bold text-sm text-dark mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
-                                    <i class="fa-solid fa-gears text-brand-500"></i> جاري العمل (النقل من سلة لزد)
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                            <!-- Progress Side -->
+                            <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm">
+                                <h4 class="font-bold text-slate-800 mb-4 flex items-center gap-2 border-b border-slate-100 pb-3">
+                                    <div class="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center text-slate-600"><i data-lucide="settings-2" class="w-4 h-4"></i></div>
+                                    العمل الفني (سلة ➔ زد)
                                 </h4>
                                 <ul class="space-y-3">
-                                    <li class="flex items-center gap-3 text-sm text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
-                                        <i class="fa-solid fa-circle-check text-green-500 text-lg"></i> تحويل كافة البيانات الأساسية.
+                                    <li class="flex items-center gap-3 text-sm text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500"></i> تحويل كافة البيانات الأساسية والمقالات.
                                     </li>
-                                    <li class="flex items-center gap-3 text-sm text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
-                                        <i class="fa-solid fa-circle-check text-green-500 text-lg"></i> رفع ملفات التقييمات لفريق زد لنقلها.
+                                    <li class="flex items-center gap-3 text-sm text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500"></i> رفع ملفات التقييمات لفريق زد لنقلها.
                                     </li>
-                                    <li class="flex items-center gap-3 text-sm font-medium text-brand-900 bg-brand-50 p-2.5 rounded-lg border border-brand-100">
-                                        <i class="fa-solid fa-spinner fa-spin text-brand-500 text-lg"></i> نقل المقالات، سحب التصاميم وتطبيق الثيم.
+                                    <li class="flex items-center gap-3 text-sm font-bold text-blue-800 bg-blue-50 p-2.5 rounded-xl border border-blue-100">
+                                        <i data-lucide="loader" class="w-5 h-5 text-blue-500 animate-spin"></i> سحب التصاميم وتطبيق الثيم.
                                     </li>
-                                    <li class="flex items-center gap-3 text-sm font-medium text-brand-900 bg-brand-50 p-2.5 rounded-lg border border-brand-100">
-                                        <i class="fa-solid fa-spinner fa-spin text-brand-500 text-lg"></i> رفع الخيارات والخصائص <span class="text-xs text-brand-600 bg-white px-2 py-0.5 rounded border border-brand-200 ml-auto">(تم زيادة الموظفين للإنجاز)</span>
+                                    <li class="flex items-center gap-3 text-sm font-bold text-blue-800 bg-blue-50 p-2.5 rounded-xl border border-blue-100">
+                                        <i data-lucide="loader" class="w-5 h-5 text-blue-500 animate-spin"></i> رفع الخيارات <span class="text-[10px] bg-blue-600 text-white px-2 py-0.5 rounded ml-auto">تم زيادة الموظفين</span>
                                     </li>
                                 </ul>
                             </div>
-                            
-                            <!-- Blocks / Requirements -->
-                            <div>
-                                <h4 class="font-display font-bold text-sm text-dark mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
-                                    <i class="fa-solid fa-hand-paper text-red-500"></i> العوائق والمطلوب من العميل
+
+                            <!-- Blockers Side -->
+                            <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm">
+                                <h4 class="font-bold text-slate-800 mb-4 flex items-center gap-2 border-b border-slate-100 pb-3">
+                                    <div class="w-8 h-8 bg-red-50 rounded-lg flex items-center justify-center text-red-500"><i data-lucide="shield-alert" class="w-4 h-4"></i></div>
+                                    عوائق ومطلوب من العميل
                                 </h4>
-                                <div class="bg-red-50 rounded-xl p-4 border border-red-100 h-[calc(100%-2.5rem)]">
-                                    <ul class="space-y-4">
-                                        <li class="flex items-start gap-3">
-                                            <div class="mt-1 text-red-500"><i class="fa-solid fa-globe"></i></div>
-                                            <div>
-                                                <strong class="block text-sm text-red-900 mb-1">نقل الدومين:</strong>
-                                                <p class="text-xs text-red-700 leading-relaxed">يجب على العميل التواصل مع دعم سلة لنقل ملكية الدومين لـ GoDaddy (تستغرق العملية تقريباً 7 أيام عمل).</p>
-                                            </div>
-                                        </li>
-                                        <li class="flex items-start gap-3">
-                                            <div class="mt-1 text-red-500"><i class="fa-solid fa-file-signature"></i></div>
-                                            <div>
-                                                <strong class="block text-sm text-red-900 mb-1">أوراق التوثيق المطلوبة:</strong>
-                                                <p class="text-xs text-red-700 leading-relaxed">الآيبان، الشهادة البنكية، الهوية، السجل التجاري، الرقم الضريبي، العنوان الوطني، ترخيص النشاط (إن وجد).</p>
-                                            </div>
-                                        </li>
-                                    </ul>
+                                <div class="space-y-4">
+                                    <div class="bg-red-50/50 border border-red-100 p-4 rounded-xl flex gap-3 items-start">
+                                        <i data-lucide="globe" class="w-5 h-5 text-red-500 mt-0.5 shrink-0"></i>
+                                        <div>
+                                            <span class="font-bold text-red-900 text-sm block mb-1">نقل الدومين (عقبة وقت)</span>
+                                            <p class="text-xs text-red-700 leading-relaxed">يجب على العميل التواصل مع سلة لنقل ملكية الدومين لـ GoDaddy. العملية تستغرق 7 أيام عمل.</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-red-50/50 border border-red-100 p-4 rounded-xl flex gap-3 items-start">
+                                        <i data-lucide="file-text" class="w-5 h-5 text-red-500 mt-0.5 shrink-0"></i>
+                                        <div>
+                                            <span class="font-bold text-red-900 text-sm block mb-1">أوراق التوثيق للمدفوعات</span>
+                                            <p class="text-xs text-red-700 leading-relaxed">الآيبان، الشهادة البنكية، الهوية، السجل، الرقم الضريبي، العنوان الوطني.</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Previous AM Note -->
-                        <div class="mt-8 bg-slate-900 rounded-2xl p-5 sm:p-6 text-white relative shadow-lg">
-                            <div class="absolute top-0 right-8 -translate-y-1/2 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 shadow-md border-2 border-slate-900">
-                                <i class="fa-solid fa-thumbtack"></i> ملاحظة مسؤولة الحسابات السابقة
-                            </div>
-                            <div class="flex gap-4 items-start pt-2">
-                                <div class="text-slate-600 text-3xl hidden sm:block"><i class="fa-solid fa-quote-right"></i></div>
-                                <p class="text-sm sm:text-base text-slate-300 leading-relaxed font-light">
-                                    العميل مستعجل جداً بسبب موسم عيد الأضحى، وتم عمل اجتماع معه لتهدئته وشرح الموقف، وأن عدم ظهور التعديلات في لوحة التحكم لا يعني توقف العمل، حيث أن جزءاً كبيراً يتم تجهيزه خارج اللوحة قبل الرفع النهائي لتفادي الأخطاء. <strong class="text-white bg-red-500/20 px-2 py-0.5 rounded">يجب متابعته بحذر واهتمام شديد.</strong>
-                                </p>
+                        <!-- Dark Warning Note -->
+                        <div class="bg-slate-900 rounded-2xl shadow-inner border border-slate-800 overflow-hidden relative text-white">
+                            <div class="absolute right-0 top-0 w-32 h-32 bg-red-500/10 blur-3xl rounded-full pointer-events-none"></div>
+                            <div class="p-5 md:p-6 relative z-10 flex flex-col sm:flex-row gap-5 items-start">
+                                <div class="w-12 h-12 bg-slate-800 rounded-xl flex items-center justify-center border border-slate-700 shadow-sm shrink-0">
+                                    <i data-lucide="quote" class="w-6 h-6 text-red-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-base font-bold text-red-400 mb-2">توصية مديرة الحسابات السابقة</h4>
+                                    <p class="text-slate-300 text-sm leading-relaxed mb-4 italic border-r-2 border-slate-700 pr-4">
+                                        "العميل مستعجل جداً بسبب موسم العيد وكان غاضباً. تم عمل اجتماع لاحتوائه وشرح أن عدم ظهور التعديلات في اللوحة لا يعني توقف العمل (التجهيز يتم بالخارج لتفادي الأخطاء)."
+                                    </p>
+                                    <div class="inline-flex items-center gap-2 bg-red-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm">
+                                        <i data-lucide="bell-ring" class="w-4 h-4"></i> يرجى المتابعة اليومية بحذر واهتمام فائق.
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Client: Otaku Hawk -->
-                <div class="bg-white rounded-3xl p-1 shadow-premium hover:-translate-y-1 transition-transform duration-300 border border-slate-100">
-                    <div class="bg-slate-50 rounded-t-[22px] px-6 py-5 border-b border-slate-100 flex justify-between items-center">
-                        <div class="flex items-center gap-3">
-                            <h3 class="font-display font-bold text-xl text-dark">اوتاكو هوك</h3>
-                            <span class="bg-slate-200 text-slate-600 text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md font-bold">Switcher</span>
+                <!-- Client: Otaku Hawk (NORMAL) -->
+                <div class="premium-card bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm relative">
+                    <div class="absolute top-0 right-0 w-1.5 h-full bg-indigo-500"></div>
+                    <div class="p-6 md:p-8">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 border-b border-slate-100 pb-6">
+                            <div>
+                                <h3 class="font-black text-2xl text-slate-800 mb-2">اوتاكو هوك</h3>
+                                <div class="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-100 text-emerald-700 px-3 py-1 rounded-lg border border-emerald-200">
+                                    <i data-lucide="smile" class="w-4 h-4"></i> عميل متعاون وسريع التجاوب
+                                </div>
+                            </div>
+                            <span class="bg-slate-100 text-slate-600 font-bold text-xs px-3 py-1.5 rounded-lg border border-slate-200">Switcher</span>
                         </div>
-                        <div class="flex items-center gap-2 text-green-600 bg-green-50 px-3 py-1 rounded-full text-xs font-bold border border-green-100">
-                            <i class="fa-solid fa-face-smile"></i> عميل متعاون
-                        </div>
-                    </div>
-                    
-                    <div class="p-6">
-                        <div class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm">
-                            <h4 class="font-display font-bold text-sm text-dark mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
-                                <i class="fa-solid fa-clipboard-list text-brand-500"></i> موقف الحساب الحالي
+
+                        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
+                            <h4 class="font-bold text-slate-800 mb-5 flex items-center gap-2">
+                                <div class="w-8 h-8 bg-white border border-slate-200 rounded-lg flex items-center justify-center shadow-sm text-indigo-500"><i data-lucide="git-merge" class="w-4 h-4"></i></div>
+                                موقف الحساب الحالي (Migration)
                             </h4>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div class="flex items-start gap-3">
-                                    <div class="mt-0.5 text-green-500"><i class="fa-solid fa-check"></i></div>
-                                    <p class="text-sm text-slate-600">أخذ الصلاحيات للمنصتين (سلة وزد) ومسجلة بالدرايف.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+                                    <i data-lucide="key" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                    <p class="text-sm text-slate-700 font-medium">تم أخذ وتسجيل الصلاحيات للمنصتين (سلة وزد) بنجاح.</p>
                                 </div>
-                                <div class="flex items-start gap-3">
-                                    <div class="mt-0.5 text-green-500"><i class="fa-solid fa-check"></i></div>
-                                    <p class="text-sm text-slate-600">نقل جميع البيانات والمنتجات والتقييمات إلى زد.</p>
+                                <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+                                    <i data-lucide="database" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                    <p class="text-sm text-slate-700 font-medium">نقل جميع البيانات، المنتجات، والتقييمات إلى منصة زد.</p>
                                 </div>
-                                <div class="col-span-1 sm:col-span-2 bg-brand-50 p-3 rounded-lg border border-brand-100 flex items-start gap-3 mt-2">
-                                    <div class="mt-0.5 text-brand-500"><i class="fa-solid fa-person-digging"></i></div>
-                                    <p class="text-sm text-dark font-medium">
-                                        <span class="text-brand-700 font-bold">العمل الحالي:</span> يتم الآن سحب جميع الصور من متجر سلة ونقلها، وتطبيق الواجهة (الثيم) على منصة زد.
+                                <div class="md:col-span-2 flex items-start gap-3 bg-indigo-50 p-5 rounded-xl border border-indigo-200 shadow-sm">
+                                    <div class="relative w-5 h-5 shrink-0 mt-0.5">
+                                        <i data-lucide="loader-2" class="w-5 h-5 text-indigo-600 animate-spin absolute inset-0"></i>
+                                    </div>
+                                    <p class="text-sm text-indigo-900 font-bold">
+                                        <span class="text-indigo-600 bg-white px-2 py-0.5 rounded shadow-sm border border-indigo-100 ml-1 text-xs">قيد العمل:</span> 
+                                        يتم الآن سحب جميع الصور من متجر سلة ونقلها، وتطبيق الواجهة (الثيم) على منصة زد.
                                     </p>
                                 </div>
                             </div>
@@ -557,24 +522,22 @@
     </main>
 
     <!-- Footer -->
-    <footer class="mt-20 border-t border-slate-200/60 pt-10 pb-12 text-center relative overflow-hidden">
-        <!-- Footer decorative background -->
-        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-brand-500/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
-        
-        <div class="max-w-7xl mx-auto px-4 flex flex-col items-center">
-            <div class="relative group mb-6">
-                <div class="absolute -inset-3 bg-gradient-to-r from-brand-100 via-slate-100 to-brand-100 rounded-3xl blur-md opacity-50 group-hover:opacity-100 transition duration-500"></div>
-                <div class="relative bg-white/80 backdrop-blur-sm px-6 py-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1">
-                    <img src="https://i.postimg.cc/vZXJz4Pn/Logo.png" alt="شعار الشركة" class="h-9 sm:h-10 object-contain drop-shadow-sm transition-all duration-300 filter grayscale-[20%] group-hover:grayscale-0">
-                </div>
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 mt-16 print-hidden relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.4) 1px, transparent 0); background-size: 32px 32px;"></div>
+        <div class="container mx-auto px-4 text-center flex flex-col items-center justify-center gap-4 relative z-10">
+            <div class="bg-white/5 p-3 rounded-2xl backdrop-blur-sm border border-white/10 shadow-inner">
+                <img src="https://i.postimg.cc/vZXJz4Pn/Logo.png" alt="شعار الشركة" class="h-10 object-contain opacity-60 hover:opacity-100 transition-opacity">
             </div>
-            
-            <h3 class="text-lg font-display font-bold text-slate-700 mb-2">تقرير مسؤولة الحسابات</h3>
-            <p class="text-sm text-slate-500 font-medium max-w-lg mx-auto leading-relaxed">
-                تم إعداد هذا التقرير لتسهيل عملية التسليم (Handover) بوضوح ودقة لضمان استمرارية العمل بأعلى جودة والارتقاء بتجربة العملاء.
-            </p>
+            <div class="max-w-md">
+                <p class="text-sm text-slate-500 leading-relaxed">&copy; وثيقة تسليم رسمية لضمان استمرارية الجودة وإدارة الحسابات بكفاءة واحترافية.</p>
+            </div>
         </div>
     </footer>
 
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
 </body>
+
 </html>
